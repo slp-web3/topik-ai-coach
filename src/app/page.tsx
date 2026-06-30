@@ -38,6 +38,21 @@ type Mistake = {
   lastPracticed: string;
 };
 
+type LessonContent = {
+  plainTitle: string;
+  explanation: string;
+  rule: string;
+  examples: { korean: string; meaning: string; note: string }[];
+  coachTip: string;
+  question: {
+    prompt: string;
+    options: string[];
+    answer: string;
+    feedbackCorrect: string;
+    feedbackWrong: string;
+  };
+};
+
 const missions: Mission[] = [
   {
     id: 1,
@@ -112,6 +127,123 @@ const initialMistakes: Mistake[] = [
   },
 ];
 
+const lessonContent: Record<number, LessonContent> = {
+  1: {
+    plainTitle: "韓文字母唔係背 40 個符號，而係學拼音規則",
+    explanation:
+      "Hangul 係一格格拼出來。每格通常有子音 + 母音，例如 가 = ㄱ + ㅏ，讀 ga。先識拆格，你之後見新字都唔會咁驚。",
+    rule: "先讀左邊或上面嘅子音，再讀右邊或下面嘅母音。",
+    examples: [
+      { korean: "가", meaning: "ga", note: "ㄱ + ㅏ" },
+      { korean: "나", meaning: "na", note: "ㄴ + ㅏ" },
+      { korean: "마", meaning: "ma", note: "ㅁ + ㅏ" },
+    ],
+    coachTip: "今日唔使急住背晒。你先做到見到 가/나/마 識拆，就已經係有效進步。",
+    question: {
+      prompt: "가 係由邊兩個部分組成？",
+      options: ["ㄱ + ㅏ", "ㄴ + ㅏ", "ㅁ + ㅏ"],
+      answer: "ㄱ + ㅏ",
+      feedbackCorrect: "啱。你已經識拆 Hangul 音節格。",
+      feedbackWrong: "未啱。가 左邊係 ㄱ，右邊係 ㅏ，所以係 ㄱ + ㅏ。",
+    },
+  },
+  2: {
+    plainTitle: "打招呼先記兩句：你好，同多謝",
+    explanation:
+      "初學唔需要一次過背好多句。TOPIK I 同日常最常見係 안녕하세요（你好）同 감사합니다（多謝）。先記聲音同場合。",
+    rule: "見人、入店、開始對話，可以用 안녕하세요。收到幫助，用 감사합니다。",
+    examples: [
+      { korean: "안녕하세요.", meaning: "你好。", note: "安全、禮貌、最常用" },
+      { korean: "감사합니다.", meaning: "多謝。", note: "正式少少，但初學最穩陣" },
+      { korean: "네, 감사합니다.", meaning: "係，多謝。", note: "네 = yes" },
+    ],
+    coachTip: "你唔係要講到好似韓國人，第一步係敢開口講一句完整禮貌句。",
+    question: {
+      prompt: "入餐廳見到店員，最自然講邊句？",
+      options: ["안녕하세요.", "저는 책입니다.", "사과가 있어요."],
+      answer: "안녕하세요.",
+      feedbackCorrect: "啱。見人打招呼，用 안녕하세요 好自然。",
+      feedbackWrong: "未啱。入店見人先打招呼，應該用 안녕하세요。",
+    },
+  },
+  3: {
+    plainTitle: "은/는：講「至於呢樣嘢」",
+    explanation:
+      "은/는 唔好硬背做 subject。你可以先理解成「至於 A 呢」。當你想介紹自己、講一個話題，就常用 은/는。",
+    rule: "有尾音用 은，無尾音用 는。저 + 는 = 저는；책 + 은 = 책은。",
+    examples: [
+      { korean: "저는 학생입니다.", meaning: "我係學生。", note: "저 無尾音，所以用 는" },
+      { korean: "책은 있어요.", meaning: "書係有嘅。", note: "책 有尾音，所以用 은" },
+      { korean: "오늘은 바빠요.", meaning: "今日忙。", note: "오늘 有尾音，所以用 은" },
+    ],
+    coachTip: "如果你成日亂用 은/는，先問自己：我係咪想開一個話題？係，就好可能用佢。",
+    question: {
+      prompt: "揀最自然句子：",
+      options: ["저는 홍콩 사람입니다.", "저를 홍콩 사람입니다.", "저가 홍콩 사람입니다."],
+      answer: "저는 홍콩 사람입니다.",
+      feedbackCorrect: "啱。介紹自己時，用 저는 好自然。",
+      feedbackWrong: "未啱。介紹自己係開話題，用 저는。唔係用 저를。",
+    },
+  },
+  4: {
+    plainTitle: "이/가：講「邊個做事 / 邊樣存在」",
+    explanation:
+      "이/가 用來指出主角，尤其係「有/冇」、「邊個係」、「新出現嘅資訊」。初學先記住：있어요 前面好多時用 이/가。",
+    rule: "有尾音用 이，無尾音用 가。책 + 이 = 책이；사과 + 가 = 사과가。",
+    examples: [
+      { korean: "책이 있어요.", meaning: "有書。", note: "책 有尾音，所以用 이" },
+      { korean: "사과가 있어요.", meaning: "有蘋果。", note: "사과 無尾音，所以用 가" },
+      { korean: "누가 왔어요?", meaning: "邊個嚟咗？", note: "누구 + 가 變 누가" },
+    ],
+    coachTip: "見到 있어요/없어요，先諗 이/가。呢個 shortcut 對 TOPIK I 好有用。",
+    question: {
+      prompt: "填空：사과__ 있어요.",
+      options: ["가", "는", "를"],
+      answer: "가",
+      feedbackCorrect: "啱。사과 無尾音，所以用 가。",
+      feedbackWrong: "未啱。있어요 前面常用 이/가；사과 無尾音，所以係 사과가。",
+    },
+  },
+  5: {
+    plainTitle: "TOPIK 詞彙先學高頻生活字",
+    explanation:
+      "TOPIK I 最初唔係背深字，而係日常名詞同動詞：學校、人、書、食、去、有。你要識讀、識意思、識放入短句。",
+    rule: "每個新字都配一個短句，唔好只背單字。",
+    examples: [
+      { korean: "학교", meaning: "學校", note: "학교에 가요 = 去學校" },
+      { korean: "책", meaning: "書", note: "책이 있어요 = 有書" },
+      { korean: "먹어요", meaning: "食", note: "밥을 먹어요 = 食飯" },
+    ],
+    coachTip: "你記唔實係正常。每次只要將一個字放入一句，就比死背有效。",
+    question: {
+      prompt: "책 嘅意思係？",
+      options: ["書", "學校", "飯"],
+      answer: "書",
+      feedbackCorrect: "啱。책 = 書。",
+      feedbackWrong: "未啱。책 係書；學校係 학교。",
+    },
+  },
+  6: {
+    plainTitle: "閱讀唔係逐隻字譯，而係先捉關鍵字",
+    explanation:
+      "TOPIK I 閱讀常見短公告、短訊息。你唔使每隻字都識，先搵時間、地方、人物、動作。",
+    rule: "先圈名詞，再睇句尾動詞，最後先估整句意思。",
+    examples: [
+      { korean: "오늘 학교에 가요.", meaning: "今日去學校。", note: "오늘 + 학교 + 가요" },
+      { korean: "식당에 사람이 많아요.", meaning: "餐廳人多。", note: "식당 + 사람 + 많아요" },
+      { korean: "내일 시험이 있어요.", meaning: "聽日有考試。", note: "내일 + 시험 + 있어요" },
+    ],
+    coachTip: "閱讀卡住時，唔好停喺第一個唔識嘅字。先搵你識嘅關鍵字。",
+    question: {
+      prompt: "내일 시험이 있어요. 主要意思係？",
+      options: ["聽日有考試", "今日去學校", "餐廳人多"],
+      answer: "聽日有考試",
+      feedbackCorrect: "啱。내일 = 聽日，시험 = 考試，있어요 = 有。",
+      feedbackWrong: "未啱。내일 係聽日，시험 係考試，所以係聽日有考試。",
+    },
+  },
+};
+
 const quizQuestions = [
   {
     prompt: "Choose the natural sentence.",
@@ -173,23 +305,22 @@ export default function Home() {
 
   function openMission(mission: Mission) {
     setSelectedMission(mission);
+    setSelectedAnswer("");
+    setFeedback("先睇教學，再做一條小練習。我會按你揀錯嘅位解釋。");
     setPage("mission-detail");
   }
 
   function submitPractice() {
-    const correct = selectedAnswer === quizQuestions[0].answer;
-    setFeedback(
-      correct
-        ? "Correct. You used 은/는 to introduce the topic naturally."
-        : "Review 은/는. Use it when you introduce what the sentence is about.",
-    );
+    const content = lessonContent[selectedMission.id];
+    const correct = selectedAnswer === content.question.answer;
+    setFeedback(correct ? content.question.feedbackCorrect : content.question.feedbackWrong);
 
     if (!correct && selectedAnswer) {
       setMistakes((current) => [
         {
           wrong: selectedAnswer,
-          corrected: quizQuestions[0].answer,
-          grammar: "은/는 topic marker",
+          corrected: content.question.answer,
+          grammar: selectedMission.title,
           count: 1,
           lastPracticed: "2026-06-30",
         },
@@ -259,6 +390,7 @@ export default function Home() {
           )}
           {page === "practice" && (
             <Practice
+              mission={selectedMission}
               selectedAnswer={selectedAnswer}
               setSelectedAnswer={setSelectedAnswer}
               feedback={feedback}
@@ -522,10 +654,12 @@ function MissionList({ openMission }: { openMission: (mission: Mission) => void 
 }
 
 function MissionDetail({ mission, setPage }: { mission: Mission; setPage: (page: Page) => void }) {
+  const content = lessonContent[mission.id];
+
   return (
     <div className="space-y-4">
       <Header title={mission.title} subtitle={mission.focus} />
-      <Panel title="Mission path">
+      <Panel title="今日先學，再做題">
         <div className="grid gap-3 md:grid-cols-5">
           {mission.parts.map((part, index) => (
             <div key={part} className="rounded-lg border border-slate-200 p-3">
@@ -534,47 +668,89 @@ function MissionDetail({ mission, setPage }: { mission: Mission; setPage: (page:
               </span>
               <p className="mt-3 font-semibold">{part}</p>
               <p className="mt-1 text-sm text-slate-500">
-                {index < 2 ? "Learn with short examples." : "Try it and get feedback."}
+                {index < 2 ? "先理解規則同例句。" : "之後先練習同測驗。"}
               </p>
             </div>
           ))}
         </div>
-        <div className="mt-6 rounded-lg bg-slate-50 p-4">
-          <p className="font-bold">Mini lesson</p>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            은/는 introduces the topic. Example: 저는 학생입니다 means &quot;As for me, I am a
-            student.&quot; Keep the sentence simple before adding more grammar.
-          </p>
+
+        <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_0.8fr]">
+          <div className="rounded-lg bg-[#f7f3ee] p-4">
+            <p className="text-sm font-bold text-[#1d5f4f]">Learn</p>
+            <h3 className="mt-2 text-xl font-black">{content.plainTitle}</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-700">{content.explanation}</p>
+            <div className="mt-4 rounded-md bg-white p-3">
+              <p className="text-xs font-bold uppercase text-slate-500">Rule to remember</p>
+              <p className="mt-1 text-sm font-semibold leading-6">{content.rule}</p>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-[#f5c65b] bg-white p-4">
+            <p className="text-sm font-bold text-[#1d5f4f]">Coach Bomi</p>
+            <p className="mt-2 text-sm leading-7 text-slate-700">{content.coachTip}</p>
+          </div>
         </div>
-        <button
-          onClick={() => setPage("practice")}
-          className="mt-5 rounded-md bg-[#19324a] px-5 py-3 text-sm font-bold text-white"
-        >
-          Start practice
-        </button>
+
+        <div className="mt-4 rounded-lg border border-slate-200 p-4">
+          <p className="font-bold">Examples</p>
+          <div className="mt-3 grid gap-3 md:grid-cols-3">
+            {content.examples.map((example) => (
+              <div key={example.korean} className="rounded-lg bg-slate-50 p-3">
+                <p className="text-2xl font-black">{example.korean}</p>
+                <p className="mt-2 text-sm font-semibold">{example.meaning}</p>
+                <p className="mt-1 text-sm text-slate-500">{example.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-3">
+          <button
+            onClick={() => setPage("missions")}
+            className="rounded-md border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700"
+          >
+            Back to missions
+          </button>
+          <button
+            onClick={() => setPage("practice")}
+            className="rounded-md bg-[#19324a] px-5 py-3 text-sm font-bold text-white"
+          >
+            I understand, start practice
+          </button>
+        </div>
       </Panel>
     </div>
   );
 }
 
 function Practice({
+  mission,
   selectedAnswer,
   setSelectedAnswer,
   feedback,
   submitPractice,
 }: {
+  mission: Mission;
   selectedAnswer: string;
   setSelectedAnswer: (answer: string) => void;
   feedback: string;
   submitPractice: () => void;
 }) {
+  const content = lessonContent[mission.id];
+
   return (
     <div className="space-y-4">
-      <Header title="Practice" subtitle="Multiple choice, blank fill, translation, roleplay" />
-      <Panel title="TOPIK-style quiz">
-        <p className="font-semibold">{quizQuestions[0].prompt}</p>
+      <Header title={`${mission.title} practice`} subtitle="先做一題，錯咗會即時解釋" />
+      <Panel title="Before you answer">
+        <div className="rounded-lg bg-[#f7f3ee] p-4">
+          <p className="text-sm font-bold text-[#1d5f4f]">Quick review</p>
+          <p className="mt-2 text-sm leading-7 text-slate-700">{content.rule}</p>
+        </div>
+      </Panel>
+      <Panel title="Practice question">
+        <p className="font-semibold">{content.question.prompt}</p>
         <div className="mt-4 space-y-2">
-          {quizQuestions[0].options.map((option) => (
+          {content.question.options.map((option) => (
             <button
               key={option}
               onClick={() => setSelectedAnswer(option)}
@@ -593,13 +769,15 @@ function Practice({
           Check answer
         </button>
       </Panel>
-      <Panel title="Other MVP practice blocks">
+      <Panel title="What comes next">
         <div className="grid gap-3 md:grid-cols-2">
           {["Fill in the blank", "Sentence translation", "Listening placeholder", "AI roleplay"].map(
             (type) => (
               <div key={type} className="rounded-lg border border-slate-200 p-3">
                 <p className="font-semibold">{type}</p>
-                <p className="mt-1 text-sm text-slate-500">Clickable placeholder for the MVP flow.</p>
+                <p className="mt-1 text-sm text-slate-500">
+                  下一版會跟住同一個 lesson 出題，唔會跳去無關內容。
+                </p>
               </div>
             ),
           )}
